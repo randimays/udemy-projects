@@ -20,5 +20,4 @@ export class Events {
 
     handlers.forEach(callback => callback());
   }
-
 }

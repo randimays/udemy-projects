@@ -1,3 +1,4 @@
+import { Attributes } from './Attributes';
 import { Events } from './Events';
 import { Sync } from './Sync';
 
@@ -10,16 +11,15 @@ export interface UserProps {
 const rootUrl = 'http://localhost:3000/users';
 
 export class User {
+  public attributes: Attributes<UserProps>;  
   public events: Events = new Events();
-  public sync: Sync<UserProps> = new Sync<UserProps>(rootUrl);
+  public sync: Sync<UserProps> = new Sync<UserProps>(rootUrl);  
 
-  constructor(private data: UserProps) {}
-
-  get<K extends keyof UserProps>(propName: K): UserProps[K] {
-    return this.data[propName];
+  constructor(attrs: UserProps) {
+    this.attributes = new Attributes<UserProps>(attrs);
   }
 
-  set(update: UserProps): void {
-    Object.assign(this.data, update);
+  get() {
+    this.attributes.get()
   }
 }
